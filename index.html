@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SKALO TOYS STORE | App Móvil Oficial</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        skalo: {
+                            950: '#07090f',
+                            900: '#0d111c',
+                            800: '#151c2e',
+                            700: '#212b45',
+                            primary: '#7c3aed',
+                            cyan: '#06b6d4',
+                            amber: '#f59e0b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Ocultar barras de desplazamiento manteniendo desplazamiento táctil fluido */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Marco de App Móvil en pantallas de escritorio */
+        @media (min-width: 640px) {
+            body {
+                background: radial-gradient(circle at top, #171e36 0%, #05070c 100%);
+            }
+            #mobile-app-shell {
+                width: 420px;
+                height: 860px;
+                max-height: 94vh;
+                border-radius: 44px;
+                border: 8px solid #1e263d;
+                box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.85), 0 0 40px rgba(124, 58, 237, 0.22);
+            }
+        }
+        @media (max-width: 639px) {
+            #mobile-app-shell {
+                width: 100vw;
+                height: 100dvh;
+                border-radius: 0;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center text-slate-100 font-sans antialiased overflow-hidden select-none sm:p-4">
+
+    <!-- CONTENEDOR PRINCIPAL DE APP MÓVIL -->
+    <div id="mobile-app-shell" class="relative bg-skalo-950 flex flex-col overflow-hidden">
+
+        <!-- BARRA DE ESTADO SUPERIOR TIPO SMARTPHONE -->
+        <div class="bg-skalo-950 px-6 pt-2.5 pb-1.5 flex items-center justify-between text-[11px] font-semibold text-slate-300 shrink-0 z-30">
+            <span id="mobile-clock">22:38</span>
+            <!-- Notch decorativo en desktop -->
+            <div class="hidden sm:block w-28 h-4 bg-black rounded-full border border-slate-800/80"></div>
+            <div class="flex items-center gap-1.5 text-slate-300">
+                <span class="text-[10px] font-bold text-skalo-cyan">5G</span>
+                <i class="fa-solid fa-signal text-[10px]"></i>
+                <i class="fa-solid fa-wifi text-[10px]"></i>
+                <i class="fa-solid fa-battery-full text-emerald-400 text-xs"></i>
+            </div>
+        </div>
+
+        <!-- HEADER FIJO DE LA APP -->
+        <header class="bg-skalo-900/95 backdrop-blur-md border-b border-slate-800/90 px-4 py-3 flex items-center justify-between shrink-0 z-20">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-skalo-primary to-skalo-cyan flex items-center justify-center shadow-lg shadow-skalo-primary/30">
+                    <i class="fa-solid fa-dragon text-white text-base"></i>
+                </div>
+                <div>
+                    <h1 class="font-display font-bold text-base tracking-tight text-white leading-none">
+                        SKALO <span class="text-skalo-cyan">TOYS STORE</span>
+                    </h1>
+                    <p class="text-[10px] text-emerald-400 font-medium mt-1 flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                        Tienda 100% Online • Envíos Todo Perú
+                    </p>
+                </div>
+            </div>
+
+            <!-- Indicador rápido de stock disponible -->
+            <div class="flex items-center gap-1.5">
+                <span id="header-stock-pill" class="px-2.5 py-1 rounded-xl bg-skalo-800 border border-slate-700/80 text-[10px] font-semibold text-slate-200">
+                    10 disp.
+                </span>
+                <button onclick="switchTab('pedidos')" class="relative w-9 h-9 rounded-xl bg-skalo-800 hover:bg-skalo-700 border border-slate-700 flex items-center justify-center text-skalo-cyan transition-colors">
+                    <i class="fa-solid fa-bag-shopping text-sm"></i>
+                    <span id="header-cart-badge" class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-skalo-primary text-white text-[10px] font-bold flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- TOAST FLOTANTE INTERNO -->
+        <div id="app-toast" class="pointer-events-none absolute top-28 left-4 right-4 z-50 transform -translate-y-4 opacity-0 transition-all duration-300">
+            <div id="app-toast-box" class="px-3.5 py-2.5 rounded-2xl bg-skalo-800/95 backdrop-blur-md border border-skalo-cyan/40 shadow-2xl flex items-center gap-2.5 text-xs font-medium text-white">
+                <i id="app-toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-sm"></i>
+                <span id="app-toast-msg" class="leading-snug">Mensaje</span>
+            </div>
+        </div>
+
+        <!-- ÁREA DE DESPLAZAMIENTO INTERNA (VISTAS DE PESTAÑAS) -->
+        <main id="app-scroll-area" class="flex-1 overflow-y-auto no-scrollbar bg-skalo-950 pb-24">
+
+            <!-- ============================================================ -->
+            <!-- PESTAÑA 1: CATÁLOGO DE FIGURAS COLECCIONABLES                -->
+            <!-- ============================================================ -->
+            <section id="view-catalogo" class="p-4 space-y-3.5">
+                <!-- Buscador móvil -->
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                    <input type="text" id="search-input" placeholder="Buscar Goku, Naruto, Luffy, Gundam, EVA..."
+                        class="w-full pl-9 pr-9 py-2.5 rounded-2xl bg-skalo-900 border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-skalo-cyan transition-colors">
+                    <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs">
+                        <i class="fa-solid fa-circle-xmark"></i>
+                    </button>
+                </div>
+
+                <!-- Chips de Categoría y Disponibilidad -->
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                    <button data-filter="all" class="filter-chip active px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-skalo-primary text-white whitespace-nowrap transition-all">
+                        Todos (12)
+                    </button>
+                    <button data-filter="available" class="filter-chip px-3 py-1.5 rounded-xl text-[11px] font-medium bg-skalo-900 text-emerald-400 border border-emerald-500/30 whitespace-nowrap transition-all">
+                        <i class="fa-solid fa-circle-check mr-1"></i>Disponibles
+                    </button>
+                    <button data-filter="out" class="filter-chip px-3 py-1.5 rounded-xl text-[11px] font-medium bg-skalo-900 text-rose-400 border border-rose-500/30 whitespace-nowrap transition-all">
+                        <i class="fa-solid fa-ban mr-1"></i>Agotados
+                    </button>
+                    <button data-filter="Anime" class="filter-chip px-3 py-1.5 rounded-xl text-[11px] font-medium bg-skalo-900 text-slate-300 border border-slate-800 whitespace-nowrap transition-all">
+                        Anime
+                    </button>
+                    <button data-filter="Mecha" class="filter-chip px-3 py-1.5 rounded-xl text-[11px] font-medium bg-skalo-900 text-slate-300 border border-slate-800 whitespace-nowrap transition-all">
+                        Mecha
+                    </button>
+                    <button data-filter="Héroes" class="filter-chip px-3 py-1.5 rounded-xl text-[11px] font-medium bg-skalo-900 text-slate-300 border border-slate-800 whitespace-nowrap transition-all">
+                        Héroes
+                    </button>
+                </div>
+
+                <!-- Cuadrícula Móvil de 2 Columnas -->
+                <div id="products-grid" class="grid grid-cols-2 gap-3">
+                    <!-- Tarjetas renderizadas por JS -->
+                </div>
+
+                <!-- Estado vacío -->
+                <div id="catalog-empty" class="hidden py-12 text-center bg-skalo-900/60 rounded-3xl border border-slate-800 p-4 space-y-2">
+                    <i class="fa-solid fa-box-open text-3xl text-slate-600"></i>
+                    <p class="text-xs font-semibold text-slate-200">No se encontraron figuras</p>
+                    <p class="text-[11px] text-slate-400">Prueba con otro término de búsqueda o filtro.</p>
+                    <button onclick="resetCatalogFilters()" class="mt-2 px-3.5 py-1.5 rounded-xl bg-skalo-800 text-skalo-cyan text-[11px] font-semibold">
+                        Ver todo el catálogo
+                    </button>
+                </div>
+            </section>
+
+            <!-- ============================================================ -->
+            <!-- PESTAÑA 2: PEDIDOS (CARRITO + ENVÍO 100% ONLINE)             -->
+            <!-- ============================================================ -->
+            <section id="view-pedidos" class="hidden p-4 space-y-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="font-display font-bold text-lg text-white">Mi Pedido Online</h2>
+                        <p class="text-[11px] text-slate-400">Reserva tus figuras y coordina tu envío por WhatsApp.</p>
+                    </div>
+                    <button id="btn-clear-cart" onclick="clearCart()" class="hidden text-[11px] text-rose-400 font-medium px-2.5 py-1 rounded-lg bg-rose-500/10 border border-rose-500/20">
+                        Vaciar
+                    </button>
+                </div>
+
+                <!-- Lista de ítems en carrito -->
+                <div id="cart-items-container" class="space-y-2.5">
+                    <!-- Renderizado por JS -->
+                </div>
+
+                <!-- Formulario de envío y contacto -->
+                <form id="checkout-form" class="bg-skalo-900 border border-slate-800 rounded-3xl p-4 space-y-3.5">
+                    <div class="flex items-center gap-2 text-xs font-bold text-skalo-cyan uppercase tracking-wider">
+                        <i class="fa-solid fa-truck-fast"></i>
+                        <span>Modalidad de Entrega (100% Online)</span>
+                    </div>
+
+                    <!-- Opciones exclusivas de delivery / envío nacional -->
+                    <div class="grid grid-cols-1 gap-2">
+                        <label class="flex items-center justify-between p-3 rounded-2xl bg-skalo-950 border border-slate-700/90 cursor-pointer has-[:checked]:border-skalo-cyan has-[:checked]:bg-skalo-cyan/10 transition-all">
+                            <div class="flex items-center gap-2.5">
+                                <input type="radio" name="shippingMethod" value="Delivery Express Lima" data-cost="12" checked class="accent-cyan-400">
+                                <div>
+                                    <p class="text-xs font-semibold text-white">Delivery Express Lima</p>
+                                    <p class="text-[10px] text-slate-400">Entrega en 24h con caja protegida</p>
+                                </div>
+                            </div>
+                            <span class="font-display font-bold text-xs text-skalo-cyan">S/ 12.00</span>
+                        </label>
+
+                        <label class="flex items-center justify-between p-3 rounded-2xl bg-skalo-950 border border-slate-700/90 cursor-pointer has-[:checked]:border-skalo-cyan has-[:checked]:bg-skalo-cyan/10 transition-all">
+                            <div class="flex items-center gap-2.5">
+                                <input type="radio" name="shippingMethod" value="Envío Nacional por Agencia Todo Perú" data-cost="18" class="accent-cyan-400">
+                                <div>
+                                    <p class="text-xs font-semibold text-white">Envío Nacional por Agencia</p>
+                                    <p class="text-[10px] text-slate-400">Shalom / Olva Courier a todo el Perú</p>
+                                </div>
+                            </div>
+                            <span class="font-display font-bold text-xs text-skalo-cyan">S/ 18.00</span>
+                        </label>
+                    </div>
+
+                    <div class="space-y-2.5 pt-1">
+                        <div>
+                            <label class="block text-[11px] font-medium text-slate-300 mb-1">Nombre y Apellido *</label>
+                            <input type="text" id="order-name" required placeholder="Ej. Luis Ramírez"
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-skalo-950 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-skalo-cyan">
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-medium text-slate-300 mb-1">Número de WhatsApp / Celular *</label>
+                            <input type="tel" id="order-phone" required placeholder="Ej. 987 654 321"
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-skalo-950 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-skalo-cyan">
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-medium text-slate-300 mb-1">Dirección de Entrega o Agencia / Distrito *</label>
+                            <textarea id="order-address" rows="2" required placeholder="Ej. Av. Universitaria 1420, Comas / Agencia Shalom Trujillo..."
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-skalo-950 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-skalo-cyan"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Resumen económico -->
+                    <div class="bg-skalo-950 rounded-2xl p-3 border border-slate-800 space-y-1.5 text-xs">
+                        <div class="flex justify-between text-slate-400">
+                            <span>Subtotal Figuras:</span>
+                            <span id="order-subtotal" class="text-slate-200 font-medium">S/ 0.00</span>
+                        </div>
+                        <div class="flex justify-between text-slate-400">
+                            <span>Costo de Envío:</span>
+                            <span id="order-shipping-cost" class="text-slate-200 font-medium">S/ 12.00</span>
+                        </div>
+                        <div class="border-t border-slate-800 pt-1.5 flex justify-between items-center">
+                            <span class="font-bold text-white">Total a Pagar:</span>
+                            <span id="order-grand-total" class="font-display font-bold text-lg text-skalo-cyan">S/ 12.00</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-skalo-primary to-skalo-cyan text-white font-bold text-xs shadow-lg shadow-skalo-primary/30 active:scale-[0.99] transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-ticket"></i>
+                        Confirmar Pedido y Generar Ticket
+                    </button>
+                </form>
+            </section>
+
+            <!-- ============================================================ -->
+            <!-- PESTAÑA 3: CONTACTO DIGITAL (100% ONLINE)                    -->
+            <!-- ============================================================ -->
+            <section id="view-contacto" class="hidden p-4 space-y-4">
+                <div class="bg-gradient-to-br from-skalo-900 via-skalo-900 to-indigo-950/70 border border-slate-800 rounded-3xl p-4 space-y-3">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[10px] font-bold">
+                        <i class="fa-solid fa-globe"></i> ATENCIÓN 100% ONLINE EN PERÚ
+                    </span>
+                    <h2 class="font-display font-bold text-lg text-white leading-snug">¿Buscas una figura agotada o tienes dudas?</h2>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Operamos exclusivamente de forma online con despachos asegurados a todo el país. Contáctanos directamente por nuestros canales digitales:
+                    </p>
+
+                    <!-- Botones directos de contacto -->
+                    <div class="grid grid-cols-1 gap-2 pt-1">
+                        <a href="https://wa.me/51999888777?text=Hola%20SKALO%20TOYS%20STORE,%20quisiera%20consultar%20por%20una%20figura%20coleccionable" target="_blank" rel="noopener noreferrer"
+                            class="flex items-center justify-between p-3 rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 transition-colors">
+                            <div class="flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-xl bg-emerald-500 text-white flex items-center justify-center text-lg">
+                                    <i class="fa-brands fa-whatsapp"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold text-white">WhatsApp Oficial</p>
+                                    <p class="text-[11px] text-emerald-300">+51 999 888 777</p>
+                                </div>
+                            </div>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-emerald-400"></i>
+                        </a>
+
+                        <div class="grid grid-cols-2 gap-2">
+                            <a href="tel:+51999888777"
+                                class="flex items-center gap-2.5 p-3 rounded-2xl bg-skalo-950 border border-slate-800 hover:border-skalo-cyan/50 transition-colors">
+                                <div class="w-8 h-8 rounded-xl bg-skalo-800 text-skalo-cyan flex items-center justify-center text-xs">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div>
+                                    <p class="text-[11px] font-bold text-white">Llamar</p>
+                                    <p class="text-[10px] text-slate-400">999 888 777</p>
+                                </div>
+                            </a>
+
+                            <a href="mailto:ventas@skalotoys.pe"
+                                class="flex items-center gap-2.5 p-3 rounded-2xl bg-skalo-950 border border-slate-800 hover:border-skalo-primary/50 transition-colors">
+                                <div class="w-8 h-8 rounded-xl bg-skalo-800 text-skalo-primary flex items-center justify-center text-xs">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <p class="text-[11px] font-bold text-white">Correo</p>
+                                    <p class="text-[10px] text-slate-400 truncate">ventas@skalotoys.pe</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulario de consulta o reposición -->
+                <form id="contact-form" class="bg-skalo-900 border border-slate-800 rounded-3xl p-4 space-y-3">
+                    <h3 class="font-display font-bold text-sm text-white flex items-center gap-2">
+                        <i class="fa-solid fa-bell text-skalo-amber"></i>
+                        Solicitar Reposición o Consulta
+                    </h3>
+
+                    <div>
+                        <label class="block text-[11px] font-medium text-slate-300 mb-1">Tu Nombre *</label>
+                        <input type="text" id="contact-name" required placeholder="Ej. Valeria Soto"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-skalo-950 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-skalo-cyan">
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] font-medium text-slate-300 mb-1">Número de WhatsApp / Contacto *</label>
+                        <input type="tel" id="contact-phone" required placeholder="Ej. 912 345 678"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-skalo-950 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-skalo-cyan">
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] font-medium text-slate-300 mb-1">Motivo</label>
+                        <select id="contact-type" class="w-full px-3.5 py-2.5 rounded-xl bg-skalo-950 border border-slate-700 text-xs text-white focus:outline-none focus:border-skalo-cyan">
+                            <option value="Solicitud de Reposición">Avisarme cuando llegue una figura agotada</option>
+                            <option value="Pedido Especial / Importación">Cotizar figura bajo pedido especial</option>
+                            <option value="Consulta General">Consulta sobre envíos o pagos</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] font-medium text-slate-300 mb-1">Figura o Mensaje *</label>
+                        <textarea id="contact-msg" rows="3" required placeholder="Escribe aquí el nombre de la figura que buscas..."
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-skalo-950 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-skalo-cyan"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-3 rounded-2xl bg-skalo-800 hover:bg-skalo-primary border border-skalo-primary/50 text-white font-bold text-xs transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        Enviar Solicitud
+                    </button>
+                </form>
+            </section>
+
+            <!-- ============================================================ -->
+            <!-- PESTAÑA 4: PANEL ADMIN MÓVIL                                 -->
+            <!-- ============================================================ -->
+            <section id="view-admin" class="hidden p-4 space-y-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="font-display font-bold text-lg text-white">Panel Admin</h2>
+                        <p class="text-[11px] text-slate-400">Control de inventario en vivo y pedidos.</p>
+                    </div>
+                    <button onclick="restoreInitialCatalog()" class="px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 text-[11px] font-semibold flex items-center gap-1.5">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        Restaurar
+                    </button>
+                </div>
+
+                <!-- Sub-pestañas Admin -->
+                <div class="grid grid-cols-3 gap-1.5 bg-skalo-900 p-1 rounded-2xl border border-slate-800">
+                    <button onclick="switchAdminSubTab('stock')" id="subtab-stock" class="py-2 rounded-xl text-[11px] font-bold bg-skalo-primary text-white transition-all">
+                        Stock (12)
+                    </button>
+                    <button onclick="switchAdminSubTab('new')" id="subtab-new" class="py-2 rounded-xl text-[11px] font-medium text-slate-400 hover:text-white transition-all">
+                        + Figura
+                    </button>
+                    <button onclick="switchAdminSubTab('orders')" id="subtab-orders" class="py-2 rounded-xl text-[11px] font-medium text-slate-400 hover:text-white transition-all">
+                        Pedidos (<span id="admin-orders-badge">0</span>)
+                    </button>
+                </div>
+
+                <!-- Sub-vista A: Control de Stock (+/-) -->
+                <div id="admin-sub-stock" class="space-y-2.5">
+                    <!-- Renderizado por JS -->
+                </div>
+
+                <!-- Sub-vista B: Registrar Nueva Figura -->
+                <form id="admin-add-form" class="hidden bg-skalo-900 border border-slate-800 rounded-3xl p-4 space-y-3">
+                    <h3 class="font-display font-bold text-sm text-white">Agregar Nueva Figura al Catálogo</h3>
+
+                    <div>
+                        <label class="block text-[11px] text-slate-300 mb-1">Nombre de la Figura *</label>
+                        <input type="text" id="new-name" required placeholder="Ej. Vegito Blue S.H.Figuarts"
+                            class="w-full px-3.5 py-2 rounded-xl bg-skalo-950 border border-slate-700 text-xs text-white">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-[11px] text-slate-300 mb-1">Serie / Anime *</label>
+                            <input type="text" id="new-series" required placeholder="Dragon Ball Super"
+                                class="w-full px-3.5 py-2 rounded-xl bg-skalo-950 border border-slate-700 text-xs text-white">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-slate-300 mb-1">Categoría *</label>
+                            <select id="new-category" class="w-full px-3.5 py-2 rounded-xl bg-skalo-950 border border-slate-700 text-xs text-white">
+                                <option value="Anime">Anime</option>
+                                <option value="Mecha">Mecha</option>
+                                <option value="Héroes">Héroes</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-[11px] text-slate-300 mb-1">Precio (S/) *</label>
+                            <input type="number" id="new-price" step="0.10" min="1" required placeholder="249.00"
+                                class="w-full px-3.5 py-2 rounded-xl bg-skalo-950 border border-slate-700 text-xs text-white">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-slate-300 mb-1">Stock Inicial *</label>
+                            <input type="number" id="new-stock" min="0" required placeholder="4"
+                                class="w-full px-3.5 py-2 rounded-xl bg-skalo-950 border border-slate-700 text-xs text-white">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] text-slate-300 mb-1">Escala / Edición *</label>
+                        <input type="text" id="new-scale" required placeholder="Escala 1/12 • 16 cm"
+                            class="w-full px-3.5 py-2 rounded-xl bg-skalo-950 border border-slate-700 text-xs text-white">
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] text-slate-300 mb-1">URL de Fotografía Real *</label>
+                        <input type="url" id="new-image" required placeholder="https://images.unsplash.com/..."
+                            class="w-full px-3.5 py-2 rounded-xl bg-skalo-950 border border-slate-700 text-xs text-white">
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] text-slate-300 mb-1">Descripción *</label>
+                        <textarea id="new-desc" rows="2" required placeholder="Figura articulada con accesorios intercambiables y caja sellada."
+                            class="w-full px-3.5 py-2 rounded-xl bg-skalo-950 border border-slate-700 text-xs text-white"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-3 rounded-2xl bg-skalo-primary text-white font-bold text-xs">
+                        Guardar Producto
+                    </button>
+                </form>
+
+                <!-- Sub-vista C: Pedidos y Mensajes -->
+                <div id="admin-sub-orders" class="hidden space-y-3">
+                    <div id="admin-orders-list" class="space-y-2.5"></div>
+                </div>
+            </section>
+        </main>
+
+        <!-- BARRA DE NAVEGACIÓN INFERIOR FIJA (4 PESTAÑAS) -->
+        <nav class="absolute bottom-0 left-0 right-0 bg-skalo-900/95 backdrop-blur-lg border-t border-slate-800/90 px-2 py-2 flex items-center justify-around z-30">
+            <button onclick="switchTab('catalogo')" id="nav-catalogo" class="nav-btn flex-1 flex flex-col items-center gap-1 py-1 text-skalo-cyan transition-colors">
+                <i class="fa-solid fa-store text-base"></i>
+                <span class="text-[10px] font-bold">Catálogo</span>
+            </button>
+
+            <button onclick="switchTab('pedidos')" id="nav-pedidos" class="nav-btn relative flex-1 flex flex-col items-center gap-1 py-1 text-slate-400 hover:text-slate-200 transition-colors">
+                <i class="fa-solid fa-bag-shopping text-base"></i>
+                <span class="text-[10px] font-medium">Pedidos</span>
+                <span id="nav-cart-dot" class="hidden absolute top-0.5 right-6 w-2 h-2 rounded-full bg-skalo-primary"></span>
+            </button>
+
+            <button onclick="switchTab('contacto')" id="nav-contacto" class="nav-btn flex-1 flex flex-col items-center gap-1 py-1 text-slate-400 hover:text-slate-200 transition-colors">
+                <i class="fa-brands fa-whatsapp text-base"></i>
+                <span class="text-[10px] font-medium">Contacto</span>
+            </button>
+
+            <button onclick="switchTab('admin')" id="nav-admin" class="nav-btn flex-1 flex flex-col items-center gap-1 py-1 text-slate-400 hover:text-slate-200 transition-colors">
+                <i class="fa-solid fa-sliders text-base"></i>
+                <span class="text-[10px] font-medium">Admin</span>
+            </button>
+        </nav>
+
+        <!-- ================================================================ -->
+        <!-- BOTTOM SHEET DESLIZABLE: DETALLE DE PRODUCTO                     -->
+        <!-- ================================================================ -->
+        <div id="sheet-backdrop" onclick="closeProductSheet()" class="hidden absolute inset-0 bg-black/75 backdrop-blur-xs z-40 transition-opacity"></div>
+        <div id="product-bottom-sheet" class="absolute bottom-0 left-0 right-0 bg-skalo-900 border-t border-slate-700/90 rounded-t-[32px] z-50 transform translate-y-full transition-transform duration-300 max-h-[88%] flex flex-col overflow-hidden shadow-2xl">
+            <!-- Tirador superior -->
+            <div class="pt-3 pb-1 flex justify-center shrink-0" onclick="closeProductSheet()">
+                <div class="w-12 h-1.5 rounded-full bg-slate-700"></div>
+            </div>
+
+            <div id="sheet-content" class="p-5 pt-2 overflow-y-auto no-scrollbar space-y-4">
+                <!-- Renderizado dinámicamente al tocar cualquier figura -->
+            </div>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- MODAL INTERNO DE TICKET DIGITAL (#SKL-XXXX)                      -->
+        <!-- ================================================================ -->
+        <div id="ticket-modal" class="hidden absolute inset-0 bg-black/85 backdrop-blur-sm z-50 items-center justify-center p-4">
+            <div class="bg-skalo-900 border border-skalo-cyan/50 rounded-3xl w-full p-5 space-y-4 shadow-2xl">
+                <div class="text-center space-y-1.5">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center text-xl mx-auto">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white">¡Pedido Confirmado!</h3>
+                    <p class="text-[11px] text-slate-400">Stock actualizado automáticamente. Envía tu ticket por WhatsApp para coordinar el envío.</p>
+                </div>
+
+                <div id="ticket-details" class="bg-skalo-950 border border-dashed border-slate-700 rounded-2xl p-3.5 space-y-2 text-xs">
+                    <!-- Detalles del ticket -->
+                </div>
+
+                <div class="space-y-2">
+                    <a id="ticket-wa-link" href="#" target="_blank" rel="noopener noreferrer"
+                        class="w-full py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/25 transition-all">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        Enviar Ticket por WhatsApp
+                    </a>
+                    <button onclick="closeTicketModal()" class="w-full py-2.5 rounded-2xl bg-skalo-800 text-slate-300 font-semibold text-xs">
+                        Cerrar y Volver a la App
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- LÓGICA JAVASCRIPT COMPLETA -->
+    <script>
+        // =====================================================================
+        // 1. CATÁLOGO INICIAL CON FOTOGRAFÍAS REALES (CDN DIRECTOS + RESPALDOS)
+        // =====================================================================
+        const STORAGE_KEY_PRODUCTS = 'skalo_toys_products_v6';
+        const STORAGE_KEY_CART = 'skalo_toys_cart_v6';
+        const STORAGE_KEY_ORDERS = 'skalo_toys_orders_v6';
+        const STORAGE_KEY_MESSAGES = 'skalo_toys_messages_v6';
+
+        // Galería de fotografías reales verificadas en CDN directos sin bloqueo hotlink
+        const REAL_FALLBACK_PHOTOS = [
+            'https://images.unsplash.com/photo-1608889476561-6242cfdbf622?auto=format&fit=crop&w=600&q=85',
+            'https://images.unsplash.com/photo-1618336753974-aae8e04506aa?auto=format&fit=crop&w=600&q=85',
+            'https://images.unsplash.com/photo-1589254065878-42c9da997008?auto=format&fit=crop&w=600&q=85',
+            'https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=600&q=85'
+        ];
+
+        const INITIAL_PRODUCTS = [
+            {
+                id: 'skl-01',
+                name: 'Son Goku Super Saiyan',
+                series: 'Dragon Ball Z',
+                category: 'Anime',
+                scale: 'S.H.Figuarts • 16 cm',
+                price: 239.00,
+                stock: 5,
+                image: 'https://images.unsplash.com/photo-1608889825103-eb5ed706fc64?auto=format&fit=crop&w=600&q=85',
+                backupImage: 'https://images.unsplash.com/photo-1608889476561-6242cfdbf622?auto=format&fit=crop&w=600&q=85',
+                description: 'Figura articulada oficial de Son Goku Super Saiyan con rostros intercambiables, efecto Kamehameha y articulación de alta precisión.'
+            },
+            {
+                id: 'skl-02',
+                name: 'Naruto Uzumaki Modo Sabio',
+                series: 'Naruto Shippuden',
+                category: 'Anime',
+                scale: 'S.H.Figuarts • 15 cm',
+                price: 249.00,
+                stock: 3,
+                image: 'https://images.unsplash.com/photo-1618336753974-aae8e04506aa?auto=format&fit=crop&w=600&q=85',
+                backupImage: 'https://images.unsplash.com/photo-1608889476561-6242cfdbf622?auto=format&fit=crop&w=600&q=85',
+                description: 'Edición coleccionista de Naruto Uzumaki con capa de tela real, pergamino de invocación y esfera Rasenshuriken translúcida.'
+            },
+            {
+                id: 'skl-03',
+                name: 'Monkey D. Luffy Gear 5',
+                series: 'One Piece',
+                category: 'Anime',
+                scale: 'S.H.Figuarts • 15.5 cm',
+                price: 279.00,
+                stock: 0, // Agotado para demostrar estado NO DISPONIBLE
+                image: 'https://images.unsplash.com/photo-1613376023733-0a73315d9b06?auto=format&fit=crop&w=600&q=85',
+                backupImage: 'https://images.unsplash.com/photo-1618336753974-aae8e04506aa?auto=format&fit=crop&w=600&q=85',
+                description: 'Figura articulada de Luffy en su despertar Gear 5 con brazos flexibles, efectos de rayos y expresiones icónicas.'
+            },
+            {
+                id: 'skl-04',
+                name: 'Tanjiro Kamado Hinokami',
+                series: 'Demon Slayer',
+                category: 'Anime',
+                scale: 'Buzzmod 1/12 • 15 cm',
+                price: 265.00,
+                stock: 6,
+                image: 'https://images.unsplash.com/photo-1608889175123-8ee362201f81?auto=format&fit=crop&w=600&q=85',
+                backupImage: 'https://images.unsplash.com/photo-1618336753974-aae8e04506aa?auto=format&fit=crop&w=600&q=85',
+                description: 'Tanjiro Kamado con haori articulado, katana Nichirin negra y efectos desmontables de Danza del Dios del Fuego.'
+            },
+            {
+                id: 'skl-05',
+                name: 'Satoru Gojo Hollow Purple',
+                series: 'Jujutsu Kaisen',
+                category: 'Anime',
+                scale: 'Figuarts Zero • 21 cm',
+                price: 310.00,
+                stock: 2,
+                image: 'https://images.unsplash.com/photo-1608889335941-32ac5f2041b9?auto=format&fit=crop&w=600&q=85',
+                backupImage: 'https://images.unsplash.com/photo-1608889476561-6242cfdbf622?auto=format&fit=crop&w=600&q=85',
+                description: 'Estatua coleccionable de Satoru Gojo ejecutando el Púrpura Vacío con base iluminable y acabados translúcidos.'
+            },
+            {
+                id: 'skl-06',
+                name: 'Chainsaw Man Denji Hybrid',
+                series: 'Chainsaw Man',
+                category: 'Anime',
+                scale: 'S.H.Figuarts • 15 cm',
+                price: 255.00,
+                stock: 4,
+                image: 'https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=600&q=85',
+                backupImage: 'https://images.unsplash.com/photo-1608889476561-6242cfdbf622?auto=format&fit=crop&w=600&q=85',
+                description: 'Figura de acción de Denji transformado en Chainsaw Man con motosierras detalladas, mandíbula móvil y corbata articulada.'
+            },
+            {
+                id: 'skl-07',
+                name: 'Levi Ackerman Equipo 3D',
+                series: 'Attack on Titan',
+                category: 'Anime',
+                scale: 'Figma Articulada • 14.5 cm',
+                price: 289.00,
+                stock: 0, // Agotado
+                image: 'https://images.unsplash.com/photo-1608889476561-6242cfdbf622?auto=format&fit=crop&w=600&q=85',
+                backupImage: 'https://images.unsplash.com/photo-1618336753974-aae8e04506aa?auto=format&fit=crop&w=600&q=85',
+                description: 'Capitán Levi Ackerman con capa de la Legión de Reconocimiento, cuchillas dobles y equipo de maniobras tridimensionales.'
+            },
+            {
+                id: 'skl-08',
+                name: 'Roronoa Zoro Tres Espadas',
+                series: 'One Piece',
+                category: 'Anime',
+                scale: 'Variable Action • 18 cm',
+                price: 295.00,
+                stock: 4,
+                image: 'https://images.unsplash.com/photo-1589254065878-42c9da997008?auto=format&fit=crop&w=600&q=85',
+                backupImage: 'https://images.unsplash.com/photo-1608889476561-6242cfdbf622?auto=format&fit=crop&w=600&q=85',
+                description: 'Roronoa Zoro estilo Santoryu con sus tres katanas desenfundables (Enma, Wado Ichimonji y Sandai Kitetsu) y bandana.'
+            },
+            {
+                id: 'skl-09',
+                name: 'EVA-01 Test Type Renewal',
+                series: 'Neon Genesis Evangelion',
+                category: 'Mecha',
+                scale: 'Robot Spirits • 17 cm',
+                price: 320.00,
+                stock: 2,
+                image: 'https://images.unsplash.com/photo-1589254066213-a0c9dc853511?auto=format&fit=crop&w=600&q=85',
+                backupImage: 'https://images.unsplash.com/photo-1589254065878-42c9da997008?auto=format&fit=crop&w=600&q=85',
+                description: 'Unidad Evangelion 01 con pintura metálica violeta y verde neón, Lanza de Longinus, cuchillo progresivo y cable umbilical.'
+            },
+            {
+                id: 'skl-10',
+                name: 'RX-78-2 Gundam Ver. Ka',
+                series: 'Mobile Suit Gundam',
+                category: 'Mecha',
+                scale: 'Gundam Universe • 16 cm',
+                price: 215.00,
+                stock: 5,
+                image: 'https://images.unsplash.com/photo-1593085512500-5d55148d6f0d?auto=format&fit=crop&w=600&q=85',
+                backupImage: 'https://images.unsplash.com/photo-1589254065878-42c9da997008?auto=format&fit=crop&w=600&q=85',
+                description: 'Clásico Mobile Suit RX-78-2 con escudo de la Federación, rifle de rayos y dos sables láser translúcidos.'
+            },
+            {
+                id: 'skl-11',
+                name: 'Hatsune Miku Symphony',
+                series: 'Vocaloid',
+                category: 'Anime',
+                scale: 'Pop Up Parade • 18 cm',
+                price: 189.00,
+                stock: 3,
+                image: 'https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?auto=format&fit=crop&w=600&q=85',
+                backupImage: 'https://images.unsplash.com/photo-1618336753974-aae8e04506aa?auto=format&fit=crop&w=600&q=85',
+                description: 'Figura coleccionable de Hatsune Miku con acabado perlado en sus coletas turquesa y base de exhibición cristalina.'
+            },
+            {
+                id: 'skl-12',
+                name: 'Iron Man Mark LXXXV',
+                series: 'Avengers: Endgame',
+                category: 'Héroes',
+                scale: 'ZD Toys 1/10 • 18 cm',
+                price: 195.00,
+                stock: 4,
+                image: 'https://images.unsplash.com/photo-1635863138275-d9b33299680b?auto=format&fit=crop&w=600&q=85',
+                backupImage: 'https://images.unsplash.com/photo-1608889476561-6242cfdbf622?auto=format&fit=crop&w=600&q=85',
+                description: 'Armadura Mark 85 con pintura automotriz rojo y dorado metálico, efectos de propulsión y base articulada.'
+            }
+        ];
+
+        // =====================================================================
+        // 2. ESTADO DE LA APP Y PERSISTENCIA
+        // =====================================================================
+        let products = [];
+        let cart = [];
+        let orders = [];
+        let messages = [];
+        let activeTab = 'catalogo';
+        let activeFilter = 'all';
+        let searchQuery = '';
+
+        function loadState() {
+            try {
+                // Limpiar versiones antiguas si existieran
+                ['skalo_toys_products_v1', 'skalo_toys_products_v2', 'skalo_toys_products_v3', 'skalo_toys_products_v4', 'skalo_toys_products_v5'].forEach(k => localStorage.removeItem(k));
+
+                const savedProducts = localStorage.getItem(STORAGE_KEY_PRODUCTS);
+                const savedCart = localStorage.getItem(STORAGE_KEY_CART);
+                const savedOrders = localStorage.getItem(STORAGE_KEY_ORDERS);
+                const savedMessages = localStorage.getItem(STORAGE_KEY_MESSAGES);
+
+                products = savedProducts ? JSON.parse(savedProducts) : JSON.parse(JSON.stringify(INITIAL_PRODUCTS));
+                cart = savedCart ? JSON.parse(savedCart) : [];
+                orders = savedOrders ? JSON.parse(savedOrders) : [];
+                messages = savedMessages ? JSON.parse(savedMessages) : [];
+            } catch (e) {
+                products = JSON.parse(JSON.stringify(INITIAL_PRODUCTS));
+            }
+        }
+
+        function saveState() {
+            localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(products));
+            localStorage.setItem(STORAGE_KEY_CART, JSON.stringify(cart));
+            localStorage.setItem(STORAGE_KEY_ORDERS, JSON.stringify(orders));
+            localStorage.setItem(STORAGE_KEY_MESSAGES, JSON.stringify(messages));
+        }
+
+        function restoreInitialCatalog() {
+            products = JSON.parse(JSON.stringify(INITIAL_PRODUCTS));
+            cart = [];
+            saveState();
+            renderAll();
+            showToast('Catálogo inicial restaurado con sus fotos reales.', 'success');
+        }
+
+        // Manejo inteligente de respaldo multi-etapa para imágenes reales
+        function handleImageError(imgEl, backupUrl, index) {
+            const stage = parseInt(imgEl.dataset.retryStage || '0', 10);
+            if (stage === 0 && backupUrl && imgEl.src !== backupUrl) {
+                imgEl.dataset.retryStage = '1';
+                imgEl.src = backupUrl;
+            } else if (stage <= 1) {
+                imgEl.dataset.retryStage = '2';
+                const fallback = REAL_FALLBACK_PHOTOS[index % REAL_FALLBACK_PHOTOS.length];
+                imgEl.src = fallback;
+            }
+        }
+
+        // =====================================================================
+        // 3. NAVEGACIÓN DE PESTAÑAS Y RELOJ MÓVIL
+        // =====================================================================
+        function updateClock() {
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            document.getElementById('mobile-clock').textContent = `${hh}:${mm}`;
+        }
+
+        function switchTab(tabName) {
+            activeTab = tabName;
+            const views = ['catalogo', 'pedidos', 'contacto', 'admin'];
+            views.forEach(v => {
+                const section = document.getElementById(`view-${v}`);
+                const navBtn = document.getElementById(`nav-${v}`);
+                if (v === tabName) {
+                    section.classList.remove('hidden');
+                    navBtn.classList.remove('text-slate-400');
+                    navBtn.classList.add('text-skalo-cyan');
+                    navBtn.querySelector('span').classList.add('font-bold');
+                } else {
+                    section.classList.add('hidden');
+                    navBtn.classList.add('text-slate-400');
+                    navBtn.classList.remove('text-skalo-cyan');
+                    navBtn.querySelector('span').classList.remove('font-bold');
+                }
+            });
+            document.getElementById('app-scroll-area').scrollTop = 0;
+        }
+
+        // =====================================================================
+        // 4. RENDERIZADO DEL CATÁLOGO (2 COLUMNAS + BOTTOM SHEET)
+        // =====================================================================
+        function renderCatalog() {
+            const grid = document.getElementById('products-grid');
+            const emptyBox = document.getElementById('catalog-empty');
+
+            const availableCount = products.filter(p => p.stock > 0).length;
+            document.getElementById('header-stock-pill').textContent = `${availableCount} disp.`;
+
+            const filtered = products.filter(p => {
+                const matchFilter =
+                    activeFilter === 'all' ||
+                    (activeFilter === 'available' && p.stock > 0) ||
+                    (activeFilter === 'out' && p.stock <= 0) ||
+                    p.category === activeFilter;
+
+                const q = searchQuery.toLowerCase().trim();
+                const matchSearch = !q || p.name.toLowerCase().includes(q) || p.series.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+                return matchFilter && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyBox.classList.remove('hidden');
+                return;
+            }
+
+            emptyBox.classList.add('hidden');
+            grid.innerHTML = filtered.map((prod, idx) => {
+                const isAvailable = prod.stock > 0;
+                const safeBackup = (prod.backupImage || REAL_FALLBACK_PHOTOS[0]).replace(/'/g, "\\'");
+
+                return `
+                    <article onclick="openProductSheet('${prod.id}')"
+                        class="bg-skalo-900 border ${isAvailable ? 'border-slate-800 active:border-skalo-cyan' : 'border-slate-800/70'} rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer transition-transform active:scale-[0.98] shadow-md">
+                        <div>
+                            <!-- Foto Real del Producto -->
+                            <div class="relative aspect-square bg-skalo-950 overflow-hidden">
+                                <img src="${prod.image}"
+                                     alt="${prod.name}"
+                                     loading="lazy"
+                                     onerror="handleImageError(this, '${safeBackup}', ${idx})"
+                                     class="w-full h-full object-cover transition-transform duration-300 ${!isAvailable ? 'grayscale opacity-50' : ''}">
+
+                                <!-- Etiqueta superior de categoría -->
+                                <span class="absolute top-2 left-2 px-2 py-0.5 rounded-lg bg-black/70 backdrop-blur-md text-[9px] font-semibold text-slate-200 border border-white/10">
+                                    ${prod.category}
+                                </span>
+
+                                <!-- Sello AGOTADO si stock === 0 -->
+                                ${!isAvailable ? `
+                                    <div class="absolute inset-0 bg-black/45 flex items-center justify-center">
+                                        <span class="px-2.5 py-1 rounded-lg bg-rose-600 text-white font-display font-bold text-[10px] tracking-wider uppercase -rotate-6 shadow-lg border border-rose-300/40">
+                                            AGOTADO
+                                        </span>
+                                    </div>
+                                ` : ''}
+                            </div>
+
+                            <!-- Textos de la tarjeta -->
+                            <div class="p-2.5 space-y-1">
+                                <p class="text-[10px] font-semibold text-skalo-cyan truncate">${prod.series}</p>
+                                <h3 class="text-xs font-bold text-white leading-tight line-clamp-2 ${!isAvailable ? 'text-slate-400' : ''}">
+                                    ${prod.name}
+                                </h3>
+
+                                <!-- Indicador de Stock -->
+                                <div class="pt-0.5">
+                                    ${isAvailable
+                                        ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-[10px] font-semibold">
+                                               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                                               Disponible (${prod.stock} ${prod.stock === 1 ? 'ud.' : 'uds.'})
+                                           </span>`
+                                        : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-400 border border-rose-500/30 text-[10px] font-bold">
+                                               NO DISPONIBLE
+                                           </span>`
+                                    }
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Precio y botón rápido -->
+                        <div class="px-2.5 pb-2.5 pt-1 flex items-center justify-between gap-1">
+                            <span class="font-display font-bold text-sm ${isAvailable ? 'text-white' : 'text-slate-500'}">
+                                S/ ${prod.price.toFixed(2)}
+                            </span>
+
+                            ${isAvailable
+                                ? `<button onclick="event.stopPropagation(); addToCart('${prod.id}')"
+                                       class="w-8 h-8 rounded-xl bg-skalo-primary hover:bg-violet-600 text-white flex items-center justify-center shadow-md shadow-skalo-primary/30 active:scale-90 transition-all"
+                                       title="Añadir al pedido">
+                                       <i class="fa-solid fa-plus text-xs"></i>
+                                   </button>`
+                                : `<button onclick="event.stopPropagation(); triggerRestockFromProduct('${prod.name.replace(/'/g, "\\'")}')"
+                                       class="px-2 py-1 rounded-lg bg-skalo-800 border border-slate-700 text-[9px] font-semibold text-skalo-amber">
+                                       Avisar
+                                   </button>`
+                            }
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // Bottom Sheet Deslizable
+        function openProductSheet(productId) {
+            const prod = products.find(p => p.id === productId);
+            if (!prod) return;
+
+            const isAvailable = prod.stock > 0;
+            const safeBackup = (prod.backupImage || REAL_FALLBACK_PHOTOS[0]).replace(/'/g, "\\'");
+            const content = document.getElementById('sheet-content');
+
+            content.innerHTML = `
+                <div class="relative rounded-2xl overflow-hidden aspect-[4/3] bg-skalo-950 border border-slate-800">
+                    <img src="${prod.image}"
+                         alt="${prod.name}"
+                         onerror="handleImageError(this, '${safeBackup}', 0)"
+                         class="w-full h-full object-cover ${!isAvailable ? 'grayscale opacity-60' : ''}">
+                    <button onclick="closeProductSheet()" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/70 text-white flex items-center justify-center text-xs">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                    ${!isAvailable ? `
+                        <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+                            <span class="px-4 py-1.5 rounded-xl bg-rose-600 text-white font-display font-bold text-xs uppercase tracking-wider -rotate-6 shadow-xl">
+                                AGOTADO
+                            </span>
+                        </div>
+                    ` : ''}
+                </div>
+
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-skalo-cyan">${prod.series} • ${prod.category}</span>
+                        ${isAvailable
+                            ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-[11px] font-bold">
+                                   Disponible (${prod.stock} uds.)
+                               </span>`
+                            : `<span class="px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-400 border border-rose-500/30 text-[11px] font-bold">
+                                   NO DISPONIBLE
+                               </span>`
+                        }
+                    </div>
+
+                    <h3 class="font-display font-bold text-xl text-white leading-tight">${prod.name}</h3>
+                    <p class="text-[11px] text-slate-400 flex items-center gap-1.5">
+                        <i class="fa-solid fa-ruler-combined text-skalo-primary"></i> ${prod.scale}
+                    </p>
+                    <p class="text-xs text-slate-300 leading-relaxed pt-1">${prod.description}</p>
+                </div>
+
+                <div class="pt-2 border-t border-slate-800 flex items-center justify-between gap-3">
+                    <div>
+                        <span class="block text-[10px] text-slate-400">Precio Online</span>
+                        <span class="font-display font-bold text-2xl text-white">S/ ${prod.price.toFixed(2)}</span>
+                    </div>
+
+                    ${isAvailable
+                        ? `<button onclick="addToCart('${prod.id}'); closeProductSheet();"
+                               class="flex-1 py-3.5 px-4 rounded-2xl bg-gradient-to-r from-skalo-primary to-skalo-cyan text-white font-bold text-xs shadow-lg shadow-skalo-primary/30 flex items-center justify-center gap-2">
+                               <i class="fa-solid fa-cart-plus"></i>
+                               Añadir al Pedido
+                           </button>`
+                        : `<button onclick="closeProductSheet(); triggerRestockFromProduct('${prod.name.replace(/'/g, "\\'")}');"
+                               class="flex-1 py-3.5 px-4 rounded-2xl bg-skalo-800 border border-amber-500/40 text-amber-300 font-bold text-xs flex items-center justify-center gap-2">
+                               <i class="fa-solid fa-bell"></i>
+                               Solicitar reposición
+                           </button>`
+                    }
+                </div>
+            `;
+
+            document.getElementById('sheet-backdrop').classList.remove('hidden');
+            document.getElementById('product-bottom-sheet').classList.remove('translate-y-full');
+        }
+
+        function closeProductSheet() {
+            document.getElementById('sheet-backdrop').classList.add('hidden');
+            document.getElementById('product-bottom-sheet').classList.add('translate-y-full');
+        }
+
+        function triggerRestockFromProduct(productName) {
+            switchTab('contacto');
+            document.getElementById('contact-type').value = 'Solicitud de Reposición';
+            document.getElementById('contact-msg').value = `Hola SKALO TOYS STORE, quisiera solicitar la reposición de la figura "${productName}" que figura como agotada.`;
+            showToast('Completa tu nombre y WhatsApp para avisarte cuando llegue.', 'info');
+        }
+
+        // =====================================================================
+        // 5. GESTIÓN DEL CARRITO Y PEDIDOS ONLINE
+        // =====================================================================
+        function addToCart(productId) {
+            const prod = products.find(p => p.id === productId);
+            if (!prod || prod.stock <= 0) {
+                showToast('Producto no disponible en este momento.', 'error');
+                return;
+            }
+
+            const existing = cart.find(i => i.id === productId);
+            if (existing) {
+                if (existing.quantity >= prod.stock) {
+                    showToast(`Solo quedan ${prod.stock} uds. disponibles.`, 'warning');
+                    return;
+                }
+                existing.quantity += 1;
+            } else {
+                cart.push({ id: productId, quantity: 1 });
+            }
+
+            saveState();
+            renderAll();
+            showToast(`${prod.name} añadido al pedido`, 'success');
+        }
+
+        function updateCartQty(productId, delta) {
+            const idx = cart.findIndex(i => i.id === productId);
+            if (idx === -1) return;
+            const prod = products.find(p => p.id === productId);
+            const nextQty = cart[idx].quantity + delta;
+
+            if (nextQty <= 0) {
+                cart.splice(idx, 1);
+            } else if (prod && nextQty > prod.stock) {
+                showToast(`Stock máximo: ${prod.stock} uds.`, 'warning');
+                return;
+            } else {
+                cart[idx].quantity = nextQty;
+            }
+
+            saveState();
+            renderAll();
+        }
+
+        function clearCart() {
+            cart = [];
+            saveState();
+            renderAll();
+            showToast('Carrito vaciado.', 'info');
+        }
+
+        function getShippingCost() {
+            const checked = document.querySelector('input[name="shippingMethod"]:checked');
+            return checked ? parseFloat(checked.dataset.cost) : 12;
+        }
+
+        function renderCart() {
+            // Validar stock real
+            cart = cart.filter(item => {
+                const p = products.find(pr => pr.id === item.id);
+                if (!p || p.stock <= 0) return false;
+                if (item.quantity > p.stock) item.quantity = p.stock;
+                return true;
+            });
+
+            const totalUnits = cart.reduce((sum, i) => sum + i.quantity, 0);
+            document.getElementById('header-cart-badge').textContent = totalUnits;
+
+            const navDot = document.getElementById('nav-cart-dot');
+            const clearBtn = document.getElementById('btn-clear-cart');
+            if (totalUnits > 0) {
+                navDot.classList.remove('hidden');
+                clearBtn.classList.remove('hidden');
+            } else {
+                navDot.classList.add('hidden');
+                clearBtn.classList.add('hidden');
+            }
+
+            const container = document.getElementById('cart-items-container');
+            let subtotal = 0;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-skalo-900/70 border border-slate-800 rounded-3xl p-6 text-center space-y-2">
+                        <i class="fa-solid fa-bag-shopping text-2xl text-slate-600"></i>
+                        <p class="text-xs font-semibold text-slate-300">Aún no agregaste figuras</p>
+                        <p class="text-[11px] text-slate-500">Explora el catálogo y toca "+" en las figuras disponibles.</p>
+                        <button onclick="switchTab('catalogo')" class="mt-1 px-4 py-2 rounded-xl bg-skalo-800 text-skalo-cyan text-xs font-bold">
+                            Ir al Catálogo
+                        </button>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = cart.map(item => {
+                    const prod = products.find(p => p.id === item.id);
+                    const lineTotal = prod.price * item.quantity;
+                    subtotal += lineTotal;
+                    const safeBackup = (prod.backupImage || REAL_FALLBACK_PHOTOS[0]).replace(/'/g, "\\'");
+
+                    return `
+                        <div class="bg-skalo-900 border border-slate-800 rounded-2xl p-2.5 flex items-center gap-3">
+                            <img src="${prod.image}" alt="${prod.name}" onerror="handleImageError(this, '${safeBackup}', 0)"
+                                class="w-14 h-14 rounded-xl object-cover bg-skalo-950 shrink-0">
+                            <div class="flex-1 min-w-0">
+                                <p class="text-xs font-bold text-white truncate">${prod.name}</p>
+                                <p class="text-[10px] text-slate-400">S/ ${prod.price.toFixed(2)} c/u • Disp: ${prod.stock}</p>
+                                <p class="text-xs font-bold text-skalo-cyan mt-0.5">S/ ${lineTotal.toFixed(2)}</p>
+                            </div>
+                            <div class="flex items-center gap-1.5 bg-skalo-950 border border-slate-800 rounded-xl p-1">
+                                <button type="button" onclick="updateCartQty('${prod.id}', -1)" class="w-6 h-6 rounded-lg bg-skalo-800 text-slate-200 text-[10px] flex items-center justify-center">
+                                    <i class="fa-solid fa-minus"></i>
+                                </button>
+                                <span class="w-5 text-center text-xs font-bold text-white">${item.quantity}</span>
+                                <button type="button" onclick="updateCartQty('${prod.id}', 1)" class="w-6 h-6 rounded-lg bg-skalo-800 text-slate-200 text-[10px] flex items-center justify-center">
+                                    <i class="fa-solid fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const shippingCost = cart.length > 0 ? getShippingCost() : 0;
+            const grandTotal = subtotal + shippingCost;
+
+            document.getElementById('order-subtotal').textContent = `S/ ${subtotal.toFixed(2)}`;
+            document.getElementById('order-shipping-cost').textContent = `S/ ${shippingCost.toFixed(2)}`;
+            document.getElementById('order-grand-total').textContent = `S/ ${grandTotal.toFixed(2)}`;
+        }
+
+        // Envío del formulario de pedido
+        document.getElementById('checkout-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            if (cart.length === 0) {
+                showToast('Agrega al menos una figura disponible antes de pedir.', 'warning');
+                return;
+            }
+
+            const name = document.getElementById('order-name').value.trim();
+            const phone = document.getElementById('order-phone').value.trim();
+            const address = document.getElementById('order-address').value.trim();
+            const shippingRadio = document.querySelector('input[name="shippingMethod"]:checked');
+            const shippingMethod = shippingRadio ? shippingRadio.value : 'Delivery Express Lima';
+            const shippingCost = getShippingCost();
+
+            let subtotal = 0;
+            const summaryItems = [];
+
+            for (const item of cart) {
+                const prod = products.find(p => p.id === item.id);
+                if (!prod || prod.stock < item.quantity) {
+                    showToast(`Stock insuficiente para ${prod ? prod.name : 'un producto'}.`, 'error');
+                    return;
+                }
+                subtotal += prod.price * item.quantity;
+                summaryItems.push({
+                    name: prod.name,
+                    quantity: item.quantity,
+                    price: prod.price,
+                    total: prod.price * item.quantity
+                });
+            }
+
+            // Descontar stock en tiempo real
+            for (const item of cart) {
+                const prod = products.find(p => p.id === item.id);
+                prod.stock = Math.max(0, prod.stock - item.quantity);
+            }
+
+            const ticketCode = 'SKL-' + Math.floor(1000 + Math.random() * 9000);
+            const grandTotal = subtotal + shippingCost;
+
+            const orderObj = {
+                code: ticketCode,
+                date: new Date().toLocaleString('es-PE'),
+                customerName: name,
+                customerPhone: phone,
+                address,
+                shippingMethod,
+                shippingCost,
+                subtotal,
+                total: grandTotal,
+                items: summaryItems
+            };
+
+            orders.unshift(orderObj);
+            cart = [];
+            saveState();
+            renderAll();
+            this.reset();
+            openTicketModal(orderObj);
+        });
+
+        function openTicketModal(order) {
+            const details = document.getElementById('ticket-details');
+            details.innerHTML = `
+                <div class="flex justify-between items-center border-b border-slate-800 pb-1.5">
+                    <span class="text-slate-400">Ticket Digital:</span>
+                    <span class="font-mono font-bold text-skalo-cyan text-sm">#${order.code}</span>
+                </div>
+                <div class="space-y-0.5 text-[11px]">
+                    <p><span class="text-slate-400">Cliente:</span> <strong class="text-white">${order.customerName}</strong></p>
+                    <p><span class="text-slate-400">WhatsApp:</span> <strong class="text-emerald-400">${order.customerPhone}</strong></p>
+                    <p><span class="text-slate-400">Entrega:</span> <span class="text-slate-200">${order.shippingMethod}</span></p>
+                    <p><span class="text-slate-400">Dirección:</span> <span class="text-slate-300">${order.address}</span></p>
+                </div>
+                <div class="border-t border-slate-800 pt-1.5 space-y-1 text-[11px]">
+                    ${order.items.map(i => `
+                        <div class="flex justify-between">
+                            <span class="text-slate-300">${i.quantity}x ${i.name}</span>
+                            <span class="font-semibold text-white">S/ ${i.total.toFixed(2)}</span>
+                        </div>
+                    `).join('')}
+                    <div class="flex justify-between text-slate-400 pt-0.5">
+                        <span>Envío:</span>
+                        <span>S/ ${order.shippingCost.toFixed(2)}</span>
+                    </div>
+                </div>
+                <div class="border-t border-slate-800 pt-1.5 flex justify-between items-center">
+                    <span class="font-bold text-white">Total a Pagar:</span>
+                    <span class="font-display font-bold text-base text-skalo-cyan">S/ ${order.total.toFixed(2)}</span>
+                </div>
+            `;
+
+            const waMessage = `¡Hola *SKALO TOYS STORE*! Acabo de generar mi pedido online:%0A%0A` +
+                `*Ticket:* #${order.code}%0A` +
+                `*Cliente:* ${order.customerName}%0A` +
+                `*Contacto:* ${order.customerPhone}%0A` +
+                `*Modalidad:* ${order.shippingMethod}%0A` +
+                `*Dirección/Agencia:* ${order.address}%0A%0A` +
+                `*Productos:*%0A` +
+                order.items.map(i => `• ${i.quantity}x ${i.name} (S/ ${i.total.toFixed(2)})`).join('%0A') +
+                `%0A*Envío:* S/ ${order.shippingCost.toFixed(2)}%0A` +
+                `*TOTAL:* S/ ${order.total.toFixed(2)}`;
+
+            document.getElementById('ticket-wa-link').href = `https://wa.me/51999888777?text=${waMessage}`;
+            document.getElementById('ticket-modal').classList.remove('hidden');
+            document.getElementById('ticket-modal').classList.add('flex');
+        }
+
+        function closeTicketModal() {
+            const modal = document.getElementById('ticket-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // =====================================================================
+        // 6. FORMULARIO DE CONTACTO
+        // =====================================================================
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('contact-name').value.trim();
+            const phone = document.getElementById('contact-phone').value.trim();
+            const type = document.getElementById('contact-type').value;
+            const msg = document.getElementById('contact-msg').value.trim();
+
+            messages.unshift({
+                id: 'MSG-' + Date.now().toString().slice(-4),
+                date: new Date().toLocaleString('es-PE'),
+                name,
+                phone,
+                type,
+                msg
+            });
+
+            saveState();
+            renderAdmin();
+            this.reset();
+            showToast(`Solicitud enviada. Te escribiremos al ${phone}.`, 'success');
+        });
+
+        // =====================================================================
+        // 7. PANEL ADMIN MÓVIL
+        // =====================================================================
+        function switchAdminSubTab(sub) {
+            ['stock', 'new', 'orders'].forEach(s => {
+                const panel = document.getElementById(`admin-sub-${s}`);
+                const btn = document.getElementById(`subtab-${s}`);
+                if (s === sub) {
+                    panel.classList.remove('hidden');
+                    btn.className = 'py-2 rounded-xl text-[11px] font-bold bg-skalo-primary text-white transition-all';
+                } else {
+                    panel.classList.add('hidden');
+                    btn.className = 'py-2 rounded-xl text-[11px] font-medium text-slate-400 hover:text-white transition-all';
+                }
+            });
+        }
+
+        function adjustStock(productId, delta) {
+            const prod = products.find(p => p.id === productId);
+            if (!prod) return;
+            prod.stock = Math.max(0, prod.stock + delta);
+            saveState();
+            renderAll();
+        }
+
+        document.getElementById('admin-add-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const newProduct = {
+                id: 'skl-' + Date.now().toString().slice(-5),
+                name: document.getElementById('new-name').value.trim(),
+                series: document.getElementById('new-series').value.trim(),
+                category: document.getElementById('new-category').value,
+                scale: document.getElementById('new-scale').value.trim(),
+                price: parseFloat(document.getElementById('new-price').value),
+                stock: parseInt(document.getElementById('new-stock').value, 10),
+                image: document.getElementById('new-image').value.trim(),
+                backupImage: REAL_FALLBACK_PHOTOS[0],
+                description: document.getElementById('new-desc').value.trim()
+            };
+
+            products.unshift(newProduct);
+            saveState();
+            renderAll();
+            this.reset();
+            switchAdminSubTab('stock');
+            showToast('Nueva figura añadida al catálogo.', 'success');
+        });
+
+        function renderAdmin() {
+            document.getElementById('subtab-stock').textContent = `Stock (${products.length})`;
+            document.getElementById('admin-orders-badge').textContent = orders.length;
+
+            const stockContainer = document.getElementById('admin-sub-stock');
+            stockContainer.innerHTML = products.map((p, idx) => {
+                const safeBackup = (p.backupImage || REAL_FALLBACK_PHOTOS[0]).replace(/'/g, "\\'");
+                return `
+                    <div class="bg-skalo-900 border border-slate-800 rounded-2xl p-2.5 flex items-center justify-between gap-2.5">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <img src="${p.image}" alt="${p.name}" onerror="handleImageError(this, '${safeBackup}', ${idx})"
+                                class="w-11 h-11 rounded-xl object-cover bg-skalo-950 shrink-0">
+                            <div class="min-w-0">
+                                <p class="text-xs font-bold text-white truncate">${p.name}</p>
+                                <p class="text-[10px] ${p.stock > 0 ? 'text-emerald-400' : 'text-rose-400'} font-semibold">
+                                    ${p.stock > 0 ? `Disponible: ${p.stock} uds.` : 'NO DISPONIBLE (0)'}
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button onclick="adjustStock('${p.id}', -1)" class="w-8 h-8 rounded-xl bg-skalo-800 hover:bg-rose-600 text-white text-xs flex items-center justify-center transition-colors">
+                                <i class="fa-solid fa-minus"></i>
+                            </button>
+                            <button onclick="adjustStock('${p.id}', 1)" class="w-8 h-8 rounded-xl bg-skalo-800 hover:bg-emerald-600 text-white text-xs flex items-center justify-center transition-colors">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const ordersContainer = document.getElementById('admin-orders-list');
+            ordersContainer.innerHTML = orders.length === 0
+                ? `<div class="bg-skalo-900 border border-slate-800 rounded-2xl p-5 text-center text-xs text-slate-400">Aún no hay pedidos registrados.</div>`
+                : orders.map(o => `
+                    <div class="bg-skalo-900 border border-slate-800 rounded-2xl p-3 text-xs space-y-1">
+                        <div class="flex justify-between font-bold">
+                            <span class="text-skalo-cyan">#${o.code} • ${o.customerName}</span>
+                            <span class="text-emerald-400">${o.customerPhone}</span>
+                        </div>
+                        <p class="text-[10px] text-slate-400">${o.date} • ${o.shippingMethod}</p>
+                        <p class="text-[11px] text-slate-200">${o.items.map(i => `${i.quantity}x ${i.name}`).join(', ')}</p>
+                        <p class="font-bold text-white pt-0.5">Total: S/ ${o.total.toFixed(2)}</p>
+                    </div>
+                `).join('');
+        }
+
+        // =====================================================================
+        // 8. UTILIDADES, FILTROS Y EVENTOS
+        // =====================================================================
+        let toastTimer = null;
+        function showToast(msg, type = 'info') {
+            const toast = document.getElementById('app-toast');
+            const icon = document.getElementById('app-toast-icon');
+            const msgEl = document.getElementById('app-toast-msg');
+
+            const iconMap = {
+                success: 'fa-circle-check text-emerald-400',
+                error: 'fa-circle-exclamation text-rose-400',
+                warning: 'fa-triangle-exclamation text-amber-400',
+                info: 'fa-circle-info text-skalo-cyan'
+            };
+
+            icon.className = `fa-solid ${iconMap[type] || iconMap.info} text-sm`;
+            msgEl.textContent = msg;
+
+            toast.classList.remove('-translate-y-4', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('-translate-y-4', 'opacity-0');
+            }, 2800);
+        }
+
+        function clearSearch() {
+            searchQuery = '';
+            document.getElementById('search-input').value = '';
+            document.getElementById('clear-search-btn').classList.add('hidden');
+            renderCatalog();
+        }
+
+        function resetCatalogFilters() {
+            activeFilter = 'all';
+            clearSearch();
+            document.querySelectorAll('.filter-chip').forEach(btn => {
+                if (btn.dataset.filter === 'all') {
+                    btn.className = 'filter-chip active px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-skalo-primary text-white whitespace-nowrap transition-all';
+                } else {
+                    btn.classList.remove('bg-skalo-primary', 'text-white', 'font-semibold');
+                    btn.classList.add('bg-skalo-900');
+                }
+            });
+            renderCatalog();
+        }
+
+        function renderAll() {
+            renderCatalog();
+            renderCart();
+            renderAdmin();
+        }
+
+        // Eventos iniciales
+        document.querySelectorAll('.filter-chip').forEach(chip => {
+            chip.addEventListener('click', () => {
+                activeFilter = chip.dataset.filter;
+                document.querySelectorAll('.filter-chip').forEach(c => {
+                    c.classList.remove('bg-skalo-primary', 'text-white', 'font-semibold');
+                    c.classList.add('bg-skalo-900');
+                });
+                chip.classList.remove('bg-skalo-900');
+                chip.classList.add('bg-skalo-primary', 'text-white', 'font-semibold');
+                renderCatalog();
+            });
+        });
+
+        document.getElementById('search-input').addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            const clearBtn = document.getElementById('clear-search-btn');
+            if (searchQuery.trim().length > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+            renderCatalog();
+        });
+
+        document.querySelectorAll('input[name="shippingMethod"]').forEach(radio => {
+            radio.addEventListener('change', renderCart);
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            updateClock();
+            setInterval(updateClock, 30000);
+            loadState();
+            renderAll();
+        });
+    </script>
+</body>
+</html>
